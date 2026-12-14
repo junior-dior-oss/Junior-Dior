@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="JUNIOR X DEV — marketplace et espace développeur.">
+<title>JUNIOR X DEV</title>
+<link rel="stylesheet" href="/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/config.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#" data-page="home"><span class="brand-mark">JX</span><span>JUNIOR <b>X DEV</b><small>DEVELOPER ECOSYSTEM</small></span></a>
+<nav><button data-page="home">Accueil</button><button data-page="market">Marketplace</button><button data-page="developers">Développeurs</button><button data-page="docs">Documentation</button></nav>
+<div class="account" id="account-actions"><button class="btn ghost" data-page="auth">Connexion</button><button class="btn primary" data-page="auth">Créer un compte</button></div>
+<button class="menu-toggle" id="menu-toggle" aria-label="Ouvrir le menu">☰</button></header>
+<main id="app" class="container" aria-live="polite"></main>
+<footer><span>© <span id="year"></span> JUNIOR X DEV</span><span>BLACK × PURPLE · BUILT FOR DEVELOPERS</span></footer>
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
