@@ -1,0 +1,15 @@
+require("dotenv").config();
+const express = require("express");
+const helmet = require("helmet");
+const rateLimit = require("express-rate-limit");
+const path = require("path");
+const app = express();
+const PORT = process.env.PORT || 3000;
+app.disable("x-powered-by");
+app.use(helmet({contentSecurityPolicy:false}));
+app.use(express.json({limit:"20kb"}));
+app.use("/api/", rateLimit({windowMs:15*60*1000,limit:120,standardHeaders:"draft-7",legacyHeaders:false}));
+app.get("/api/health",(_req,res)=>res.json({status:"ok",name:"JUNIOR X DEV"}));
+app.use(express.static(path.join(__dirname,"public")));
+app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
+app.listen(PORT,()=>console.log(`JUNIOR X DEV running on port ${PORT}`));
